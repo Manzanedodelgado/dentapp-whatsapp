@@ -1,0 +1,19 @@
+FROM node:20-slim
+
+# Instalar git para @whiskeysockets/baileys
+RUN apt-get update && apt-get install -y git && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+# Instalar dependencias con --legacy-peer-deps para evitar conflictos
+COPY package*.json ./
+RUN npm install --legacy-peer-deps
+
+# Copiar código fuente
+COPY . .
+
+# Exponer puerto
+EXPOSE 3001
+
+# Iniciar servicio
+CMD ["npm", "start"]

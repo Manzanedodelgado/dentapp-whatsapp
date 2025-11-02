@@ -1,0 +1,33 @@
+FROM node:20-slim
+
+# Instalar todas las dependencias necesarias para compilar módulos nativos
+RUN apt-get update && \
+    apt-get install -y \
+    git \
+    python3 \
+    make \
+    g++ \
+    build-essential \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+# Copiar archivos de configuración de npm
+COPY package*.json ./
+
+# Limpiar caché y instalar dependencias
+RUN npm cache clean --force && \
+    npm install --legacy-peer-deps --loglevel silly 2>&1 | tee /tmp/npm-install.log
+
+# Verificar que las dependencias críticas se instalaron
+RUN echo "=== Verificando instalación ===" && \
+    ls -la node_modules/@whiskeysockets/ && \
+    ls -la node_modules/@hapi/ && \
+    node -e "import('@whiskeysockets/baileys').then(() => console.log('✅ Baileys OK')).catch(e => { console.log('❌ Baileys FAIL:', e.message); process.exit(1); })"
+
+# Copiar el código fuente
+COPY . .
+
+EXPOSE 3001
+
+CMD ["npm", "start"]

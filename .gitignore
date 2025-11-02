@@ -1,0 +1,32 @@
+# Dependencies
+node_modules/
+package-lock.json
+
+# WhatsApp session data (IMPORTANTE: no subir sesiones a Git)
+whatsapp_session/
+*.json
+auth_info/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Railway
+.railway/
